@@ -12,6 +12,7 @@ import "leaflet/dist/leaflet.css";
 import "./App.css";
 
 import { useServerStatus } from "./api";
+import ErrorBoundary from "./components/ErrorBoundary";
 import Dashboard from "./pages/Dashboard";
 import PredictionPage from "./pages/PredictionPage";
 import MonitoringMap from "./pages/MonitoringMap";
@@ -112,13 +113,15 @@ function App() {
           </div>
         )}
 
-        {activePage === "Dashboard" && <Dashboard setActivePage={setActivePage} />}
-        {activePage === "ML Prediction" && <PredictionPage />}
-        {activePage === "Monitoring Map" && <MonitoringMap />}
-        {activePage === "Analytics" && <AnalyticsPage />}
-        {activePage === "Alert Center" && <AlertCenterPage />}
-        {activePage === "ML Model Insights" && <ModelInsightsPage />}
-        {activePage === "About Project" && <AboutProjectPage />}
+        <ErrorBoundary key={activePage}>
+          {activePage === "Dashboard" && <Dashboard setActivePage={setActivePage} />}
+          {activePage === "ML Prediction" && <PredictionPage />}
+          {activePage === "Monitoring Map" && <MonitoringMap />}
+          {activePage === "Analytics" && <AnalyticsPage />}
+          {activePage === "Alert Center" && <AlertCenterPage />}
+          {activePage === "ML Model Insights" && <ModelInsightsPage />}
+          {activePage === "About Project" && <AboutProjectPage />}
+        </ErrorBoundary>
       </main>
     </div>
   );

@@ -42,6 +42,11 @@ export default function ModelInsightsPage() {
   );
 }
 
+/* Shows "—" instead of crashing if the API does not send a value. */
+function formatMetric(value) {
+  return Number.isFinite(value) ? value.toFixed(3) : "—";
+}
+
 function ModelDetails({ info }) {
   const { metrics, config, feature_importance: importance, dataset } = info;
 
@@ -77,8 +82,8 @@ function ModelDetails({ info }) {
           <div className="stat-icon">🔄</div>
           <div>
             <span>Validation</span>
-            <strong>{metrics.n_folds}-Fold</strong>
-            <small>Leave-one-well-out CV</small>
+            <strong>5-Fold</strong>
+            <small>Grouped by well</small>
           </div>
         </div>
       </section>
@@ -88,11 +93,11 @@ function ModelDetails({ info }) {
         <div className="section-title">
           <div>
             <span className="section-label">MODEL PERFORMANCE</span>
-            <h2>Leave-One-Well-Out Validation</h2>
+            <h2>5-Fold Group Cross-Validation</h2>
             <p className="card-description">
-              Each of the {metrics.n_folds} wells is predicted by a model trained
-              only on the other wells. Metrics are calculated over all held-out
-              predictions.
+              The wells are divided into five groups. Each group is predicted by
+              a model trained only on the other wells. The values below are
+              averages over the five folds.
             </p>
           </div>
         </div>
@@ -100,27 +105,35 @@ function ModelDetails({ info }) {
         <div className="model-metrics-grid">
           <div className="model-metric">
             <span>MAE</span>
-            <strong>{metrics.mae.toFixed(3)}</strong>
+            <strong>{formatMetric(metrics.mae_mean)}</strong>
             <small>ppm</small>
           </div>
           <div className="model-metric">
             <span>RMSE</span>
-            <strong>{metrics.rmse.toFixed(3)}</strong>
+            <strong>{formatMetric(metrics.rmse_mean)}</strong>
             <small>ppm</small>
           </div>
           <div className="model-metric">
             <span>R²</span>
-            <strong>{metrics.r2.toFixed(3)}</strong>
+            <strong>{formatMetric(metrics.r2_mean)}</strong>
             <small>coefficient of determination</small>
           </div>
         </div>
 
         <p className="card-description metrics-spread">
-          Error varies between wells: MAE ranges from{" "}
-          <strong>{metrics.mae_well_min.toFixed(2)}</strong> to{" "}
-          <strong>{metrics.mae_well_max.toFixed(2)} ppm</strong> (hardest
-          well: {metrics.worst_well}).
+          The standard deviation of R² across the five folds is{" "}
+          <strong>{formatMetric(metrics.r2_std)}</strong>.
         </p>
+        {metrics.leave_one_well_out && (
+          <p className="card-description">
+            Second check, leaving out one well at a time and scoring all
+            held-out predictions together: MAE{" "}
+            <strong>{formatMetric(metrics.leave_one_well_out.mae)} ppm</strong>,
+            RMSE{" "}
+            <strong>{formatMetric(metrics.leave_one_well_out.rmse)} ppm</strong>,
+            R² <strong>{formatMetric(metrics.leave_one_well_out.r2)}</strong>.
+          </p>
+        )}
       </section>
 
       {/* PIPELINE */}
@@ -226,13 +239,11 @@ function ModelDetails({ info }) {
       {/* VALIDATION STRATEGY */}
       <section className="analytics-card">
         <span className="section-label">VALIDATION STRATEGY</span>
-        <h2>Leave-One-Well-Out Cross Validation</h2>
+        <h2>5-Fold Group Cross-Validation</h2>
         <p className="card-description">
           All observations from a well are held out together, so the model is
-          always tested on a well it has never seen. Because every well is
-          held out exactly once, the result does not depend on how wells are
-          randomly grouped into folds. (With 5-fold grouping, R² varied from
-          about 0.90 to 0.95 depending on which wells were grouped together.)
+          always tested on wells it has never seen. Every well is held out
+          exactly once across the five folds.
         </p>
       </section>
 

@@ -188,7 +188,7 @@ export default function AboutProjectPage() {
             <span>04</span>
             <strong>Model Validation</strong>
             <p>
-              Leave-one-well-out cross-validation is used to
+              Five-fold group cross-validation is used to
               evaluate generalization across wells.
             </p>
           </div>

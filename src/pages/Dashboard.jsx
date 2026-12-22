@@ -9,7 +9,7 @@ export default function Dashboard({ setActivePage }) {
 
   const stats = summary.data;
   const metrics = modelInfo.data?.metrics;
-  const r2 = metrics?.r2;
+  const r2 = metrics?.r2_mean;
 
   return (
     <div className="dashboard">
@@ -58,7 +58,7 @@ export default function Dashboard({ setActivePage }) {
             icon="🎯"
             title="Model R²"
             value={r2 !== undefined ? r2.toFixed(3) : "…"}
-            description={metrics ? metrics.method_short : "Cross-validation"}
+            description={"5-fold group cross-validation"}
           />
         </section>
       )}

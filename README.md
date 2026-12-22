@@ -30,7 +30,7 @@ React + Vite (Vercel)  ──HTTP/JSON──▶  FastAPI (Render)  ──▶  Gr
 | Monitoring Map | Wells around the hypothetical ISR site, colored by prototype risk |
 | Analytics | Uranium vs distance, risk distribution, per-well averages |
 | Alert Center | Latest risk status for every well |
-| ML Model Insights | Leave-one-well-out validation metrics and feature importance (computed by the API) |
+| ML Model Insights | 5-fold group cross-validation metrics and feature importance (computed by the API) |
 | About Project | Objectives, method, limitations |
 
 ## Run locally
